@@ -1,3 +1,9 @@
 *.ai
 
 .vscode/
+
+# Ejecutables
+*.exe
+
+# Carpeta de compilados (si aplica)
+output/
