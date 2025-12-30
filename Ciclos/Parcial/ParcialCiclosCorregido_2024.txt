@@ -1,0 +1,148 @@
+Un  ingeniero  se  encuentra  monitoreando  el  comportamiento  de  la  potencia  consumida  por N 
+máquinas de una empresa, con el fin de determinar si existen fluctuaciones en su consumo de 
+energía con  respecto  a  un  nivel  promedio  dado  por el  usuario. 
+Para  dicho  proceso  se  realizan mediciones de potencia 3 veces al día para cada máquina y 
+se emite una alerta cada que el nivel sea mayor que el promedio establecido. 
+Al final de el día el programa debe decir la cantidad de alertas 
+que fueron emitidas y dar la opción de iniciar un día nuevo
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int Regresar, maquinas, i1, i2, alertas;
+    double PromedioConsumo, consumo;
+
+    do
+    {
+        // Inicializar variables
+        maquinas = 0;
+        alertas = 0;
+        consumo = 0;
+
+        // Limpiar pantalla
+        cout << "\n\n\n\n\n\n\n\n\n\n";
+
+        cout << "Ingrese la cantidad de maquinaria que tiene la empresa: ";
+        cin >> maquinas;
+
+        cout << "Ingrese el promedio de consumo: ";
+        cin >> PromedioConsumo;
+
+        // Validar entradas del usuario
+        if (maquinas <= 0 || PromedioConsumo <= 0)
+        {
+            cout << "Error: La cantidad de maquinaria y el promedio de consumo deben ser mayores que cero." << endl;
+            continue; // Volver al inicio del bucle
+        }
+
+        for (i2 = 1; i2 <= 3; i2++)
+        {
+            cout << "\nToma de medida " << i2 << " del día" << endl;
+            for (i1 = 1; i1 <= maquinas; i1++)
+            {
+                cout << "Ingrese el consumo de la máquina " << i1 << ": ";
+                cin >> consumo;
+
+                if (consumo > PromedioConsumo)
+                {
+                    cout << "\nAlerta: El consumo supera lo recomendado." << endl;
+                    alertas++;
+                }
+            }
+        }
+        cout << "\nEl total de alertas del día es " << alertas << endl;
+
+        cout << "\n¿Desea recomenzar? (1: Sí / 0: No): ";
+        cin >> Regresar;
+    } while (Regresar == 1);
+
+    cout << "Fin del programa." << endl;
+    return 0;
+}
+
+
+2)
+
+/*
+En un invernadero se desea saber al final de cada día si es necesario regar las plantas durante la 
+noche. Esta decisión se toma con base en la temperatura promedio que se tuvo durante el día. Para 
+tal fin, el invernadero cuenta con un sensor de temperatura que le permite al usuario hacer N 
+registros. 
+Haga un programa que le permita al usuario ingresar a la cantidad de temperaturas N que desea 
+registrar durante el día, el valor de temperatura umbral o de referencia, calcule el promedio de 
+temperatura del día y si ese promedio es superior al valor de temperatura de referencia le de un 
+mensaje  al  usuario  para  que  sepa  que  debe  regar  las  plantas  en  la  noche.  Adicionalmente, el 
+programa debe indicar cual fue el valor mas alto de temperatura registrado durante el día y dar la 
+opción de iniciar un día nuevo.
+ */
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, continuar;
+    double temperaturaRef, suma = 0.0, temperaturaMax = -273.15, promedio;
+
+    do {
+        suma = 0.0;
+        temperaturaMax = -273.15;
+
+        cout << "Ingrese la cantidad de registros de temperatura: ";
+        cin >> n;
+
+        // Validar que la cantidad de registros sea mayor que cero
+        while (n <= 0) {
+            cout << "Error: La cantidad de registros debe ser mayor que cero. Ingrese nuevamente: ";
+            cin >> n;
+        }
+
+        cout << "Ingrese la temperatura de referencia (en grados Celsius): ";
+        cin >> temperaturaRef;
+
+        // Validar que la temperatura de referencia sea positiva
+        while (temperaturaRef <= 0) {
+            cout << "Error: La temperatura de referencia debe ser mayor que cero. Ingrese nuevamente: ";
+            cin >> temperaturaRef;
+        }
+
+        for (int i = 1; i <= n; i++) {
+            double temperatura;
+            cout << "Registro " << i << ": ";
+            cin >> temperatura;
+
+            // Validar que la temperatura ingresada sea positiva
+            while (temperatura <= 0) {
+                cout << "Error: La temperatura debe ser mayor que cero. Ingrese nuevamente: ";
+                cin >> temperatura;
+            }
+
+            suma += temperatura;
+
+            if (temperatura > temperaturaMax) {
+                temperaturaMax = temperatura;
+            }
+        }
+
+        // Calcular el promedio después de ingresar todas las temperaturas
+        promedio = suma / n;
+
+        cout << "El promedio de temperatura del día es: " << promedio << " grados Celsius." << endl;
+
+        if (promedio > temperaturaRef) {
+            cout << "¡Alerta! Debe regar las plantas en la noche." << endl;
+        } else {
+            cout << "No es necesario regar las plantas en la noche." << endl;
+        }
+
+        cout << "La temperatura máxima registrada durante el día fue: " << temperaturaMax << " grados Celsius." << endl;
+
+        cout << "¿Desea iniciar un nuevo día? (1: Sí / 2: No): ";
+        cin >> continuar;
+
+    } while (continuar == 1);
+
+    cout << "Fin del programa." << endl;
+    return 0;
+}

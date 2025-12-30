@@ -1,0 +1,236 @@
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+const int MAX_MACHINES = 10;
+
+// Define una estructura para representar los datos de las máquinas
+struct Maquina {
+    string nombre;
+    int anioAdquisicion;
+    string tipoMantenimiento;
+    string ultimaFechaMantenimiento;
+    string mantenimientoRealizadoPor;
+    double voltaje;
+    double corriente;
+};
+
+// Función para ingresar los datos de las máquinas
+void ingresarDatosMaquinas(Maquina maquinas[], int& numMaquinas) {
+    cout << "Ingrese el número de máquinas (máximo " << MAX_MACHINES << "): ";
+    cin >> numMaquinas;
+
+    if (numMaquinas > MAX_MACHINES) {
+        cout << "Se ha excedido el número máximo de máquinas. Se establecerá en " << MAX_MACHINES << ".\n";
+        numMaquinas = MAX_MACHINES;
+    }
+
+    for (int i = 0; i < numMaquinas; ++i) {
+        Maquina maquina;
+        cout << "\nIngrese los datos para la Máquina " << i + 1 << ":\n";
+        cout << "Nombre: ";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        getline(cin, maquina.nombre);
+        cout << "Año de adquisición: ";
+        cin >> maquina.anioAdquisicion;
+        cout << "Tipo de Mantenimiento (Si o No): ";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        getline(cin, maquina.tipoMantenimiento);
+        if (!maquina.tipoMantenimiento.empty()) {
+            cout << "Última Fecha de Mantenimiento: ";
+            getline(cin, maquina.ultimaFechaMantenimiento);
+            cout << "Mantenimiento Realizado Por: ";
+            getline(cin, maquina.mantenimientoRealizadoPor);
+        }
+        cout << "Voltaje (Voltios): ";
+        cin >> maquina.voltaje;
+        cout << "Corriente (Amperios): ";
+        cin >> maquina.corriente;
+
+        maquinas[i] = maquina;
+    }
+}
+
+// Función para mostrar todos los datos de las máquinas
+void mostrarTodosLosDatos(const Maquina maquinas[], int numMaquinas) {
+    for (int i = 0; i < numMaquinas; ++i) {
+        const Maquina& maquina = maquinas[i];
+        cout << "\nNombre de la Máquina: " << maquina.nombre << "\nAño: " << maquina.anioAdquisicion << "\nTipo de Mantenimiento: "
+             << maquina.tipoMantenimiento << "\nÚltima Fecha de Mantenimiento: " << maquina.ultimaFechaMantenimiento
+             << "\nMantenimiento Realizado Por: " << maquina.mantenimientoRealizadoPor << "\nVoltaje: " << maquina.voltaje
+             << " Voltios\nCorriente: " << maquina.corriente << " Amperios\n";
+    }
+}
+
+// Función para mostrar los datos de una máquina específica
+void mostrarDatosDeMaquina(const Maquina maquinas[], int numMaquinas) {
+    if (numMaquinas == 0) {
+        cout << "No se han ingresado máquinas aún.\n";
+        return;
+    }
+
+    int opcion;
+    cout << "Ingrese el número de máquina que desea ver (1 a " << numMaquinas << "): ";
+    cin >> opcion;
+
+    if (opcion >= 1 && opcion <= numMaquinas) {
+        const Maquina& maquina = maquinas[opcion - 1];
+        cout << "\nNombre de la Máquina: " << maquina.nombre << "\nAño: " << maquina.anioAdquisicion << "\nTipo de Mantenimiento: "
+             << maquina.tipoMantenimiento << "\nÚltima Fecha de Mantenimiento: " << maquina.ultimaFechaMantenimiento
+             << "\nMantenimiento Realizado Por: " << maquina.mantenimientoRealizadoPor << "\nVoltaje: " << maquina.voltaje
+             << " Voltios\nCorriente: " << maquina.corriente << " Amperios\n";
+    } else {
+        cout << "Número de máquina no válido.\n";
+    }
+}
+
+// Función para modificar todos los datos de una máquina específica
+void modificarTodosLosDatos(Maquina maquinas[], int numMaquinas) {
+    if (numMaquinas == 0) {
+        cout << "No se han ingresado máquinas aún.\n";
+        return;
+    }
+
+    int opcion;
+    cout << "Ingrese el número de máquina que desea modificar (1 a " << numMaquinas << "): ";
+    cin >> opcion;
+
+    if (opcion >= 1 && opcion <= numMaquinas) {
+        Maquina& maquina = maquinas[opcion - 1];
+        cout << "\nIngrese nuevos datos para la Máquina " << opcion << ":\n";
+        cout << "Nombre: ";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        getline(cin, maquina.nombre);
+        cout << "Año de adquisición: ";
+        cin >> maquina.anioAdquisicion;
+        cout << "Tipo de Mantenimiento (si lo hay): ";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        getline(cin, maquina.tipoMantenimiento);
+        if (!maquina.tipoMantenimiento.empty()) {
+            cout << "Última Fecha de Mantenimiento: ";
+            getline(cin, maquina.ultimaFechaMantenimiento);
+            cout << "Mantenimiento Realizado Por: ";
+            getline(cin, maquina.mantenimientoRealizadoPor);
+        }
+        cout << "Voltaje (Voltios): ";
+        cin >> maquina.voltaje;
+        cout << "Corriente (Amperios): ";
+        cin >> maquina.corriente;
+
+        cout << "Datos modificados exitosamente.\n";
+    } else {
+        cout << "Número de máquina no válido.\n";
+    }
+}
+
+// Función para modificar un campo de datos específico para una máquina
+void modificarCampoDeDatos(Maquina maquinas[], int numMaquinas) {
+    if (numMaquinas == 0) {
+        cout << "No se han ingresado máquinas aún.\n";
+        return;
+    }
+
+    int opcion;
+    cout << "Ingrese el número de máquina que desea modificar (1 a " << numMaquinas << "): ";
+    cin >> opcion;
+
+    if (opcion >= 1 && opcion <= numMaquinas) {
+        Maquina& maquina = maquinas[opcion - 1];
+        cout << "Seleccione el campo a modificar:\n";
+        cout << "1. Nombre\n";
+        cout << "2. Año de adquisición\n";
+        cout << "3. Tipo de Mantenimiento\n";
+        cout << "4. Última Fecha de Mantenimiento\n";
+        cout << "5. Mantenimiento Realizado Por\n";
+        cout << "6. Voltaje\n";
+        cout << "7. Corriente\n";
+        cout << "Ingrese su opción: ";
+        cin >> opcion;
+
+        switch (opcion) {
+            case 1:
+                cout << "Ingrese el nuevo nombre: ";
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                getline(cin, maquina.nombre);
+                break;
+            case 2:
+                cout << "Ingrese el nuevo año de adquisición: ";
+                cin >> maquina.anioAdquisicion;
+                break;
+            case 3:
+                cout << "Ingrese el nuevo tipo de mantenimiento: ";
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                getline(cin, maquina.tipoMantenimiento);
+                break;
+            case 4:
+                cout << "Ingrese la nueva fecha del último mantenimiento: ";
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                getline(cin, maquina.ultimaFechaMantenimiento);
+                break;
+            case 5:
+                cout << "Ingrese quien realizó el nuevo mantenimiento: ";
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                getline(cin, maquina.mantenimientoRealizadoPor);
+                break;
+            case 6:
+                cout << "Ingrese el nuevo voltaje: ";
+                cin >> maquina.voltaje;
+                break;
+            case 7:
+                cout << "Ingrese la nueva corriente: ";
+                cin >> maquina.corriente;
+                break;
+            default:
+                cout << "Opción no válida.\n";
+                break;
+        }
+    } else {
+        cout << "Número de máquina no válido.\n";
+    }
+}
+
+// Función principal
+int main() {
+    Maquina maquinas[MAX_MACHINES];
+    int numMaquinas = 0;
+    int opcion;
+
+    do {
+        cout << "\nMenú:\n";
+        cout << "1. Ingresar datos de máquinas\n";
+        cout << "2. Mostrar todos los datos de las máquinas\n";
+        cout << "3. Mostrar datos de una máquina específica\n";
+        cout << "4. Modificar todos los datos de una máquina\n";
+        cout << "5. Modificar un campo de datos específico para una máquina\n";
+        cout << "6. Salir\n";
+        cout << "Ingrese su opción: ";
+        cin >> opcion;
+
+        switch (opcion) {
+            case 1:
+                ingresarDatosMaquinas(maquinas, numMaquinas);
+                break;
+            case 2:
+                mostrarTodosLosDatos(maquinas, numMaquinas);
+                break;
+            case 3:
+                mostrarDatosDeMaquina(maquinas, numMaquinas);
+                break;
+            case 4:
+                modificarTodosLosDatos(maquinas, numMaquinas);
+                break;
+            case 5:
+                modificarCampoDeDatos(maquinas, numMaquinas);
+                break;
+            case 6:
+                cout << "Saliendo del programa...\n";
+                break;
+            default:
+                cout << "Opción no válida.\n";
+                break;
+        }
+    } while (opcion != 6);
+
+    return 0;
+}

@@ -1,0 +1,124 @@
+/*
+1.     En una empresa se desea controlar la temperatura y la humedad de un espacio para la conservación 
+de diferentes elementos. 
+•         Para conservar plantas la temperatura debe estar en entre 15 y 18°C, la humedad debe ser 
+mayor al 50%.
+•         Para conservar carnes, la temperatura debe estar entre 3° y 7°C la humedad mayor igual a 
+90%.
+• La humedad se conserva empleando agua de un tanque de almacenamiento, cuando el nivel 
+del tanque es bajo solo es posible mantener la humedad hasta en un 30%, si el nivel del 
+tanque es medio se puede mantener entre 45 y 80%, si el nivel es alto, se puede asegurar 
+80% y más. 
+Haga un programa que le pregunte al usuario que tipo de elemento desea almacenar, la temperatura 
+a la que se encuentra el espacio y pregunte el nivel del tanque., y verifique si es posible o no 
+almacenar el elemento deseado, y en caso de que no, le diga si debe corregir la temperatura o el 
+nivel del tanque para producir la humedad necesaria.
+*/
+
+#include <iostream>
+
+using namespace std;
+
+int main()
+
+{
+    int opcion, nivel;
+    float temperatura,r;
+
+    cout<<"\nBienvenido "<<endl;
+    cout<<"\n¿Que deseas almacenar el dia de hoy? "<<endl;
+    cout<<"\n1. Deseo almacenar una Planta "<<endl;
+    cout<<"\n2. Deseo almacenar Carne "<<endl;
+    cout<<"\n3. Deseo salir "<<endl;
+    cout<<"\nDigite el numero de su opcion: "<<endl;
+    cin>>opcion;
+
+    switch(opcion)
+    {
+        case 1: 
+        cout<<"\nPor favor, ingrese la temperatura del tanque: "<<endl;
+        cin>>temperatura;
+            if((temperatura >= 15) && (temperatura < 19))
+            {
+                cout<<"\nSu temperatura es valida para conservar Plantas "<<endl;
+                cout<<"\n¿Nivel del tanque?"<<endl;
+                cout<<"\1. Bajo "<<endl;
+                cout<<"\2. Medio "<<endl;
+                cout<<"\3. Alto "<<endl;
+                cout<<"\nDigite el nivel del tanque: "<<endl;
+                cin>>nivel;
+            
+            
+
+                switch(nivel){
+                    case 1: cout<<"\nNo se puede almacenar la plata "<<endl;
+                        cout<<"\nPor favor subir el nivel del tanque "<<endl;
+                        break;
+                    case 2: cout<<"\nEl nivel no es optimo para almacenar"<<endl;
+                        cout<<"\nSiendo el nivel medio no puedo garantizar mas de 50 porciento de humedad "<<endl;break;
+                    case 3: cout<<"\nEl nivel es optimo para almacenar la planta"<<endl;break;
+                    default: cout<<"\nEL valor es incorrecto "<<endl;
+                    break;
+                }
+            }
+            else
+    
+            {
+                if(temperatura < 15){
+                    r=15-temperatura;
+
+                    cout<<"\nTemperatura incorrrecta, aumente: "<<r<<endl;
+                }
+                else{
+                    r=temperatura-18;
+                    cout<<"\nTemperatura incorrrecta, disminuya: "<<r<<endl;
+                }
+                
+
+            }
+        break;                   
+        case 2: cout<<"\nPor favor, ingrese la tempreatura del tanque: "<<endl;
+        cin>>temperatura;
+            if((temperatura >= 3) && (temperatura < 8)){
+                cout<<"\nSu temperatura es valida para conservar Carnes "<<endl;
+                cout<<"\n¿Nivel del tanque?"<<endl;
+                cout<<"\1. Bajo "<<endl;
+                cout<<"\2. Medio "<<endl;
+                cout<<"\3. Alto "<<endl;
+                cout<<"\nDigite el nivel del tanque: "<<endl;
+                cin>>nivel;
+            
+
+                switch(nivel){
+                    case 1: cout<<"\nNo se puede almacenar la Carne "<<endl;
+                        cout<<"\nPor favor subir el nivel del tanque "<<endl;break;
+                    case 2: cout<<"\nNo se puede almacenar la Carne"<<endl;
+                        cout<<"\nPor favor subir el nivel del tanque "<<endl;break;
+                        
+                    case 3: cout<<"El nivel es optimo para almacenar la planta"<<endl;
+                        cout<<"\nPor favor subir el nivel del tanque "<<endl;break;
+
+                    default: cout<<"\nEL valor es incorrecto "<<endl;break;
+                }
+            }
+            else
+            {
+                if(temperatura < 3){
+                    r=3-temperatura;
+
+                    cout<<"\nTemperatura incorrrecta, aumente: "<<r<<endl;
+                }
+                else{
+                    r=temperatura-8;
+                    cout<<"\nTemperatura incorrrecta, disminuya: "<<r<<endl;
+                }
+
+                cout<<"\nLatemperatura no es adecuada "<<endl;
+            }  
+        break;
+        case 3: cout<<"\nFue un placer Ayudarte "<<endl;break;
+        default: cout<<"\nEL valor es incorrecto "<<endl;break;
+    }
+
+    return 0;
+}

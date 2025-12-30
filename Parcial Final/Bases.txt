@@ -1,0 +1,209 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+struct Medicion {
+    string tipoPlanta;
+    int hora;
+    double temperatura;
+    string nivelRadiacion;
+};
+
+void portada() {
+    cout << "Bienvenido al sistema de control de temperatura en el invernadero.\n";
+    cout << "Seleccione una opción:\n";
+    cout << "a) Guardar datos de medición.\n";
+    cout << "b) Calcular diferencia entre la temperatura más alta y más baja.\n";
+    cout << "c) Calcular promedio de temperatura en la mañana y en la tarde.\n";
+    cout << "d) Ver y/o modificar un valor ingresado.\n";
+    cout << "e) Ver todos los valores ingresados.\n";
+    cout << "f) Ver la planta con la mayor temperatura del día.\n";
+    cout << "g) Porcentaje de plantas según la radiación recibida.\n";
+    cout << "h) Ingresar datos de un nuevo día.\n";
+    cout << "i) Salir.\n";
+}
+
+void guardarMedicion(vector<Medicion>& mediciones) {
+    // Implementar la lógica para guardar las mediciones
+}
+
+void calcularDiferenciaTemperaturas(const vector<Medicion>& mediciones) {
+    // Implementar el cálculo de la diferencia de temperaturas y mostrar alerta si es mayor a 10°C
+}
+
+void calcularPromedioMananaTarde(const vector<Medicion>& mediciones) {
+    // Implementar el cálculo del promedio de temperatura en la mañana y en la tarde
+}
+
+void verOModificarValor(vector<Medicion>& mediciones) {
+    // Implementar la lógica para ver o modificar un valor ingresado
+}
+
+void verValoresIngresados(const vector<Medicion>& mediciones) {
+    // Implementar la lógica para ver todos los valores ingresados
+}
+
+void plantaMayorTemperatura(const vector<Medicion>& mediciones) {
+    // Implementar la lógica para encontrar la planta con la mayor temperatura del día
+}
+
+void porcentajeRadiacion(const vector<Medicion>& mediciones) {
+    // Implementar el cálculo del porcentaje de plantas según la radiación recibida
+}
+
+void ingresarDatosNuevoDia(vector<Medicion>& mediciones) {
+    // Implementar la lógica para ingresar los datos de un nuevo día
+}
+
+int main() {
+    vector<Medicion> mediciones;
+
+    char opcion;
+    do {
+        portada();
+        cin >> opcion;
+        cin.ignore(); // Limpiar el buffer de entrada
+
+        switch (opcion) {
+            case 'a':
+                guardarMedicion(mediciones);
+                break;
+            case 'b':
+                calcularDiferenciaTemperaturas(mediciones);
+                break;
+            case 'c':
+                calcularPromedioMananaTarde(mediciones);
+                break;
+            case 'd':
+                verOModificarValor(mediciones);
+                break;
+            case 'e':
+                verValoresIngresados(mediciones);
+                break;
+            case 'f':
+                plantaMayorTemperatura(mediciones);
+                break;
+            case 'g':
+                porcentajeRadiacion(mediciones);
+                break;
+            case 'h':
+                ingresarDatosNuevoDia(mediciones);
+                break;
+            case 'i':
+                cout << "Saliendo del programa. ¡Hasta luego!\n";
+                break;
+            default:
+                cout << "Opción no válida. Por favor, seleccione una opción válida.\n";
+                break;
+        }
+    } while (opcion != 'i');
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+const int MAX_MEDICIONES = 24; // Máximo de mediciones en un día
+
+struct Medicion {
+    string tipoPlanta[MAX_MEDICIONES];
+    int hora[MAX_MEDICIONES];
+    double temperatura[MAX_MEDICIONES];
+    string nivelRadiacion[MAX_MEDICIONES];
+    int cantidadMediciones = 0; // Contador para el número de mediciones realizadas
+};
+
+void portada() {
+    // ... (mismo menú de opciones)
+}
+
+void guardarMedicion(Medicion& mediciones) {
+    // Implementar la lógica para guardar las mediciones
+}
+
+void calcularDiferenciaTemperaturas(const Medicion& mediciones) {
+    // Implementar el cálculo de la diferencia de temperaturas y mostrar alerta si es mayor a 10°C
+}
+
+// Resto de las funciones
+
+int main() {
+    Medicion mediciones;
+
+    char opcion;
+    do {
+        portada();
+        cin >> opcion;
+        cin.ignore(); // Limpiar el buffer de entrada
+
+        switch (opcion) {
+            case 'a':
+                guardarMedicion(mediciones);
+                break;
+            case 'b':
+                calcularDiferenciaTemperaturas(mediciones);
+                break;
+            // Resto de las opciones del menú
+            default:
+                cout << "Opción no válida. Por favor, seleccione una opción válida.\n";
+                break;
+        }
+    } while (opcion != 'i');
+
+    return 0;
+}
+
+
+
+void guardarMedicion(Medicion& mediciones) {
+    if (mediciones.cantidadMediciones < MAX_MEDICIONES) {
+        cout << "Ingrese el tipo de planta: ";
+        cin >> mediciones.tipoPlanta[mediciones.cantidadMediciones];
+
+        cout << "Ingrese la hora (0-23): ";
+        cin >> mediciones.hora[mediciones.cantidadMediciones];
+
+        cout << "Ingrese la temperatura en grados Celsius: ";
+        cin >> mediciones.temperatura[mediciones.cantidadMediciones];
+
+        cout << "Ingrese el nivel de radiacion (bajo, medio, alto): ";
+        cin >> mediciones.nivelRadiacion[mediciones.cantidadMediciones];
+
+        mediciones.cantidadMediciones++;
+        cout << "Medición registrada con éxito.\n";
+    } else {
+        cout << "Se ha alcanzado el máximo de mediciones para hoy.\n";
+    }
+}
+
+int main() {
+    Medicion mediciones;
+
+    char opcion;
+    do {
+        portada();
+        cin >> opcion;
+        cin.ignore(); // Limpiar el buffer de entrada
+
+        switch (opcion) {
+            case 'a':
+                guardarMedicion(mediciones);
+                break;
+            // Resto de las opciones del menú
+            default:
+                cout << "Opción no válida. Por favor, seleccione una opción válida.\n";
+                break;
+        }
+    } while (opcion != 'i');
+
+
+
+

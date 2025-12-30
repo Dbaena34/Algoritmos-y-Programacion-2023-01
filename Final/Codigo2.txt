@@ -1,0 +1,138 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+struct Barbero {
+    string nombre;
+    int cortesRealizados;
+    int tiempoTotal;
+};
+
+const int MAX_BARBEROS = 2;
+
+void limpiarBuffer() {
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+bool validarEntradaNumerica() {
+    if (cin.fail()) {
+        cin.clear();
+        limpiarBuffer();
+        return false;
+    }
+    return true;
+}
+
+void registrarCorte(Barbero barberos[], int& numBarberos) {
+    cout << "Seleccione el barbero (1-" << numBarberos << "): ";
+    int indiceBarbero;
+
+    while (true) {
+        cin >> indiceBarbero;
+
+        if (validarEntradaNumerica() && indiceBarbero >= 1 && indiceBarbero <= numBarberos) {
+            break;
+        } else {
+            cout << "Opción inválida. Inténtelo de nuevo: ";
+        }
+    }
+
+    int tiempoCorte;
+    while (true) {
+        cout << "Ingrese el tiempo del corte en minutos: ";
+        cin >> tiempoCorte;
+
+        if (validarEntradaNumerica() && tiempoCorte > 0) {
+            break;
+        } else {
+            cout << "Tiempo inválido. Debe ser un número positivo. Inténtelo de nuevo.\n";
+        }
+    }
+
+    barberos[indiceBarbero - 1].cortesRealizados++;
+    barberos[indiceBarbero - 1].tiempoTotal += tiempoCorte;
+
+    cout << "Corte registrado con éxito.\n";
+}
+
+void mostrarEstadisticas(const Barbero barberos[], int numBarberos, const int valorCorte) {
+    // Implementación de cálculo y muestra de estadísticas
+    // ...
+}
+
+void mostrarNombresBarberos(const Barbero barberos[], int numBarberos) {
+    cout << "Lista de barberos:\n";
+    for (int i = 0; i < numBarberos; ++i) {
+        cout << i + 1 << ". " << barberos[i].nombre << "\n";
+    }
+}
+
+void cambiarNombreBarbero(Barbero barberos[], int numBarberos) {
+    mostrarNombresBarberos(barberos, numBarberos);
+
+    cout << "Seleccione el barbero al que desea cambiar el nombre (1-" << numBarberos << "): ";
+    int indiceBarbero;
+
+    while (true) {
+        cin >> indiceBarbero;
+
+        if (validarEntradaNumerica() && indiceBarbero >= 1 && indiceBarbero <= numBarberos) {
+            break;
+        } else {
+            cout << "Opción inválida. Inténtelo de nuevo: ";
+        }
+    }
+
+    cout << "Ingrese el nuevo nombre para el barbero: ";
+    limpiarBuffer();
+    getline(cin, barberos[indiceBarbero - 1].nombre);
+
+    cout << "Nombre cambiado con éxito.\n";
+}
+
+int main() {
+    const int OPCION_MINIMA = 1;
+    const int OPCION_MAXIMA = 5;
+    const int valorCorte = 20000;
+    Barbero barberos[MAX_BARBEROS];
+    int numBarberos = 2;
+
+    barberos[0] = {"Barbero1", 0, 0};
+    barberos[1] = {"Barbero2", 0, 0};
+
+    while (true) {
+        cout << "1. Registrar corte\n";
+        cout << "2. Mostrar estadísticas\n";
+        cout << "3. Cambiar nombre de barbero\n";
+        cout << "4. Mostrar nombres de barberos\n";
+        cout << "5. Salir\n";
+
+        int opcion;
+
+        while (true) {
+            cout << "Ingrese una opción (" << OPCION_MINIMA << "-" << OPCION_MAXIMA << "): ";
+            cin >> opcion;
+
+            if (validarEntradaNumerica() && opcion >= OPCION_MINIMA && opcion <= OPCION_MAXIMA) {
+                break;
+            } else {
+                cout << "Opción inválida. Inténtelo de nuevo.\n";
+            }
+        }
+
+        if (opcion == 1) {
+            registrarCorte(barberos, numBarberos);
+        } else if (opcion == 2) {
+            mostrarEstadisticas(barberos, numBarberos, valorCorte);
+        } else if (opcion == 3) {
+            cambiarNombreBarbero(barberos, numBarberos);
+        } else if (opcion == 4) {
+            mostrarNombresBarberos(barberos, numBarberos);
+        } else if (opcion == 5) {
+            break;
+        }
+    }
+
+    return 0;
+}
